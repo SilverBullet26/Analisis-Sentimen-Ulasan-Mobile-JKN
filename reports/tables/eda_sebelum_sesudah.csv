@@ -1,0 +1,5 @@
+,Total token,Kosakata unik,Rata-rata token/ulasan
+Asli (huruf kecil saja),122677.0,13195.0,10.3
+Setelah normalisasi slang,122939.0,7340.0,10.3
+teks_sentimen,101339.0,5643.0,8.5
+teks_topik,76316.0,5404.0,6.4
