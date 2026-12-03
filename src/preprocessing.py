@@ -75,6 +75,18 @@ _ULANG = re.compile(r"(.)\1{2,}")       # "bagusss" -> "bagus"
 _SPASI = re.compile(r"\s+")
 
 
+# ---------------------------------------------------------------- duplikat
+def hapus_kosong_duplikat(df, kolom="teks_clean"):
+    """Buang ulasan kosong dan duplikat (proposal BAB 2E, Langkah 2).
+    Duplikat = teks pada `kolom` sama persis; kemunculan pertama dipertahankan.
+    """
+    n0 = len(df)
+    df = df[df[kolom].fillna("").str.strip() != ""]
+    n1 = len(df)
+    df = df.drop_duplicates(kolom, keep="first")
+    print(f"awal {n0} | tanpa kosong {n1} | tanpa duplikat {len(df)} | dibuang {n1 - len(df)}")
+    return df
+
 # ---------------------------------------------------------------- resource
 def _baca_slang(path):
     kamus = dict(SLANG_DEFAULT)
